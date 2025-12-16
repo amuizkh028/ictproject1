@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SymptoScan | AI-Powered Health Insights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i> SymptoScan
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#diagnosis">Check Symptoms</a></li>
+            <li><a href="#tools">Health Tools</a></li>
+            <li><a href="#tips">Tips</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Understand Your Health <br><span class="gradient-text">Instantly & Privately</span></h1>
+                <p>An intelligent, rule-based assistant to help you decode symptoms and assess basic health conditions
+                    from the comfort of your home.</p>
+                <a href="#diagnosis" class="btn btn-primary">Start Diagnosis <i class="fa-solid fa-arrow-right"></i></a>
+
+                <div class="disclaimer-badge">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Educational Purpose Only. Not Medical Advice.
+                </div>
+            </div>
+            <div class="hero-visual">
+                <!-- Abstract visual representation -->
+                <div class="glass-card float-card">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <span>Symptom Checker</span>
+                </div>
+                <div class="glass-card float-card card-2">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Severity Analysis</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Symptom Diagnosis Section -->
+        <section id="diagnosis" class="diagnosis-section">
+            <div class="section-header">
+                <h2>Symptom Checker</h2>
+                <p>Select what you are feeling to get a preliminary analysis.</p>
+            </div>
+
+            <div class="glass-container">
+                <div class="symptom-grid" id="symptomGrid">
+                    <!-- Symptoms will be injected via JS -->
+                </div>
+
+                <div class="action-area">
+                    <button id="analyzeBtn" class="btn btn-primary btn-large">
+                        Analyze Symptoms <i class="fa-solid fa-microscope"></i>
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Panel (Hidden by default) -->
+            <div id="resultsPanel" class="results-panel hidden">
+                <div class="glass-card result-card">
+                    <div class="result-header">
+                        <h3>Potential Condition</h3>
+                        <span id="conditionBadge" class="badge">Unknown</span>
+                    </div>
+                    <h2 id="conditionTitle" class="gradient-text">--</h2>
+                    <p id="conditionDesc">Please select symptoms to analyze.</p>
+
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="label">Severity</span>
+                            <div class="severity-meter">
+                                <div id="severityFill" class="fill"></div>
+                            </div>
+                            <span id="severityText" class="value">--</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="label">Est. Cost</span>
+                            <span id="costText" class="value">--</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="label">Health Score</span>
+                            <div class="score-circle">
+                                <span id="healthScoreText">100</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="advice-section">
+                        <h4><i class="fa-solid fa-house-medical"></i> Home Care Advice</h4>
+                        <ul id="adviceList">
+                            <!-- Advice items -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Health Tools Section -->
+        <section id="tools" class="tools-section">
+            <div class="section-header">
+                <h2>Health Tools</h2>
+            </div>
+
+            <div class="tools-grid">
+                <!-- BMI Calculator -->
+                <div class="glass-card tool-card">
+                    <h3><i class="fa-solid fa-weight-scale"></i> BMI Calculator</h3>
+                    <div class="input-group">
+                        <label>Height (cm)</label>
+                        <input type="number" id="bmiHeight" placeholder="170">
+                    </div>
+                    <div class="input-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="bmiWeight" placeholder="70">
+                    </div>
+                    <button onclick="calculateBMI()" class="btn btn-outline">Calculate BMI</button>
+                    <div id="bmiResult" class="tool-result"></div>
+                </div>
+
+                <!-- Calorie Calculator -->
+                <div class="glass-card tool-card">
+                    <h3><i class="fa-solid fa-fire"></i> Daily Calories</h3>
+                    <div class="input-group">
+                        <label>Activity Level</label>
+                        <select id="activityLevel">
+                            <option value="1.2">Sedentary</option>
+                            <option value="1.375">Lightly Active</option>
+                            <option value="1.55">Moderately Active</option>
+                            <option value="1.725">Very Active</option>
+                        </select>
+                    </div>
+                    <button onclick="calculateCalories()" class="btn btn-outline">Check Requirements</button>
+                    <div id="calorieResult" class="tool-result"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
